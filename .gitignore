@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Runtime data
+*.log
+*.db
+*.db-wal
+*.db-shm
+objects/
+exports/
+appdata/
+
+# Real samples and design file formats
+samples/
+*.psd
+*.psb
+*.ai
+*.af
+*.afdesign
+*.afphoto
+
+# Secrets
+.env
+.env.*
+*.key
+*.pem
+token*
+
+# Build output
+build/
+dist/
+*.spec
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store

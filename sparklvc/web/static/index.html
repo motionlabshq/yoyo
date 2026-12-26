@@ -1,0 +1,241 @@
+﻿<!--
+  SparklVC local web UI shell.
+
+  This is a static HTML file served by the local FastAPI app.
+  The page is intentionally framework-free: app.js handles state/rendering and
+  style.css provides the design system (light/dark themes via CSS variables).
+-->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="sparklvc-session" content="__SESSION_TOKEN__" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SparklVC - Version History</title>
+    <script>
+      (() => {
+        let theme = "light";
+        try {
+          const saved = localStorage.getItem("sparklvc-theme");
+          if (saved === "light" || saved === "dark") theme = saved;
+          else if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) theme = "dark";
+        } catch (_) {
+          if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) theme = "dark";
+        }
+        document.documentElement.dataset.theme = theme;
+      })();
+    </script>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">S</span>
+          <h1>SparklVC</h1>
+        </div>
+        <div class="header-document" aria-live="polite">
+          <span id="header-document-name" class="header-document-name" title="No document open">No document open</span>
+          <span id="header-document-path" class="header-document-path" title=""></span>
+        </div>
+        <div class="header-actions">
+          <button id="toggle-theme" class="btn btn-icon btn-ghost theme-toggle" type="button" aria-label="Switch to dark theme" title="Switch to dark theme">
+            <svg class="theme-icon icon-sun" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><circle cx="8" cy="8" r="2.75" /><path d="M8 1.5v1.25M8 13.25v1.25M14.5 8h-1.25M2.75 8H1.5m11.1-4.6-.9.9m-7.4 7.4-.9.9m9.2 0-.9-.9m-7.4-7.4-.9-.9" /></svg>
+            <svg class="theme-icon icon-moon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M12.8 10.2A5.5 5.5 0 0 1 5.8 3.2 5.5 5.5 0 1 0 12.8 10.2Z" /></svg>
+          </button>
+          <button id="export-history" class="btn btn-primary" type="button" title="Export all versions to a local folder">
+            Export history
+          </button>
+          <button id="toggle-sidebar" class="btn btn-icon btn-ghost" type="button" aria-label="Toggle sidebar" aria-expanded="true" title="Toggle sidebar">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12" /></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="notices" aria-live="polite">
+        <p id="storage-status" class="notice notice-warning" hidden></p>
+        <p id="export-status" class="notice notice-info" hidden></p>
+      </div>
+
+      <div class="workspace">
+        <aside id="sidebar" class="sidebar" aria-label="Watched folder and documents">
+          <div class="sidebar-section">
+            <div class="sidebar-head">
+              <h2 id="file-tree-title">Watched folder</h2>
+              <button id="refresh-file-tree" class="btn btn-icon btn-sm btn-ghost" type="button" title="Refresh watched folder" aria-label="Refresh watched folder">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.5-3.5" /><path d="M13 2v3h-3" /></svg>
+              </button>
+            </div>
+            <div id="watched-folder-path" class="path-line" title="Loading folder...">Loading folder...</div>
+            <div class="backup-line">
+              <span id="backup-dot" class="status-dot" aria-hidden="true"></span>
+              <span class="meta">Backup</span>
+              <span id="backup-folder-path" class="path-line" title="Loading...">Loading...</span>
+            </div>
+            <p id="file-tree-status" class="notice notice-inline" hidden></p>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-head">
+              <h2 id="documents-title">Documents</h2>
+              <span id="documents-count" class="count"></span>
+            </div>
+            <div id="documents" class="documents"></div>
+          </div>
+
+          <div class="sidebar-section flex-section">
+            <div class="sidebar-head">
+              <h2>Available files</h2>
+            </div>
+            <div class="tree-actions" role="group" aria-label="Change tracking for selected files" title="Select files, then Track or Untrack">
+              <button id="track-selected" class="btn btn-sm btn-ghost" type="button">Track</button>
+              <button id="untrack-selected" class="btn btn-sm btn-ghost" type="button">Untrack</button>
+              <span class="meta">Select files</span>
+            </div>
+            <div id="file-tree" class="file-tree" role="tree" aria-label="Design files in watched folder"></div>
+          </div>
+
+          <div class="sidebar-section">
+            <div class="sidebar-head">
+              <h2 id="restored-title">Restored copies</h2>
+              <button id="open-restored-folder" class="btn btn-sm btn-ghost" type="button" title="Open the folder where restored copies are saved">
+                Open folder
+              </button>
+            </div>
+            <div id="restored-folder-path" class="path-line" title="Loading...">Loading...</div>
+          </div>
+        </aside>
+
+        <main class="compare-column">
+          <section class="comparison-area" aria-label="Version comparison">
+            <div class="compare-toolbar">
+              <div class="mode-switch segmented" role="group" aria-label="Compare mode">
+                <button id="mode-side" class="selected" type="button" aria-pressed="true" title="Show versions A and B side by side">
+                  Side by Side
+                </button>
+                <button id="mode-overlay" type="button" aria-pressed="false" disabled
+                  title="Select versions A and B to enable overlay comparison">
+                  Overlay
+                </button>
+                <button id="mode-changes" type="button" aria-pressed="false" disabled
+                  title="Select versions A and B to highlight changed pixels">
+                  Changes
+                </button>
+              </div>
+
+              <div id="overlay-controls" class="toolbar-slider" hidden>
+                <label for="overlay-slider">Blend A / B</label>
+                <input id="overlay-slider" class="slider" type="range" min="0" max="100" value="50" />
+              </div>
+              <div id="changes-controls" class="toolbar-slider" hidden>
+                <label for="highlight-opacity">Highlight</label>
+                <input id="highlight-opacity" class="slider" type="range" min="0.1" max="1" step="0.05" value="0.7" />
+              </div>
+
+              <div class="toolbar-controls" role="group" aria-label="Zoom controls">
+                <button id="zoom-out" class="btn btn-icon" type="button" aria-label="Zoom out" title="Zoom out">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M3 8h10" /></svg>
+                </button>
+                <span id="zoom-percent" class="zoom-readout" title="Zoom relative to the original preview">100%</span>
+                <button id="zoom-reset" class="btn btn-sm" type="button" title="Fit artwork and reset pan">Fit</button>
+                <button id="zoom-in" class="btn btn-icon" type="button" aria-label="Zoom in" title="Zoom in">
+                  <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M3 8h10M8 3v10" /></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="toolbar-status" aria-live="polite">
+              <span id="compare-status" class="notice-inline" hidden></span>
+              <span id="compare-warning" class="notice-inline notice-warning" hidden></span>
+              <span id="restore-status" class="notice-inline" hidden></span>
+              <span class="meta">Scroll to zoom Â· Drag to pan</span>
+            </div>
+
+            <section id="compare" class="compare-view" aria-labelledby="compare-title">
+              <h2 id="compare-title" class="sr-only">Side by side comparison</h2>
+              <div class="pane-headers">
+                <div class="pane-header">
+                  <span id="left-key" class="pane-key pane-key-a" data-selected="false">A</span>
+                  <span id="left-header-name" class="pane-title">Version A</span>
+                  <span id="left-header-meta" class="pane-meta"></span>
+                </div>
+                <div class="pane-header">
+                  <span id="right-key" class="pane-key pane-key-b" data-selected="false">B</span>
+                  <span id="right-header-name" class="pane-title">Version B</span>
+                  <span id="right-header-meta" class="pane-meta"></span>
+                </div>
+              </div>
+              <div class="compare-panes">
+                <div class="pane" id="left-pane">
+                  <div class="pane-canvas" id="left-canvas">
+                    <img id="left-preview" alt="Version A preview" draggable="false" />
+                  </div>
+                </div>
+                <div class="pane" id="right-pane">
+                  <div class="pane-canvas" id="right-canvas">
+                    <img id="right-preview" alt="Version B preview" draggable="false" />
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="overlay" class="compare-view" aria-labelledby="overlay-title" hidden>
+              <h2 id="overlay-title" class="sr-only">Overlay comparison</h2>
+              <div class="pane-headers single">
+                <div class="pane-header">
+                  <span class="pane-key">A/B</span>
+                  <span id="overlay-header-name" class="pane-title">Overlay</span>
+                  <span id="overlay-header-meta" class="pane-meta"></span>
+                </div>
+              </div>
+              <div class="compare-panes single">
+                <div class="pane" id="overlay-pane">
+                  <div class="pane-canvas" id="overlay-canvas">
+                    <div class="overlay-stage" id="overlay-stage">
+                      <img id="overlay-left" alt="Version A overlay" draggable="false" />
+                      <img id="overlay-right" class="overlay-top" alt="Version B overlay" draggable="false" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="changes" class="compare-view" aria-labelledby="changes-title" hidden>
+              <h2 id="changes-title" class="sr-only">Changed pixels</h2>
+              <div class="pane-headers single">
+                <div class="pane-header">
+                  <span class="pane-key">Î”</span>
+                  <span id="changes-header-name" class="pane-title">Changed pixels</span>
+                  <span id="changes-header-meta" class="pane-meta"></span>
+                </div>
+              </div>
+              <div class="compare-panes single">
+                <div class="pane" id="changes-pane">
+                  <div class="pane-canvas" id="changes-canvas">
+                    <div class="changes-stage" id="changes-stage">
+                      <img id="changes-base" alt="Version B with changed-pixel highlights" draggable="false" />
+                      <img id="changes-overlay" class="changes-overlay" alt="Changed pixels" draggable="false" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </section>
+        </main>
+      </div>
+
+      <section class="timeline-section" aria-labelledby="timeline-title">
+        <div class="timeline-head">
+          <h2 id="timeline-title">Timeline</h2>
+          <div class="timeline-legend">
+            <span class="legend-item"><span class="legend-key a">A</span> Previous</span>
+            <span class="legend-item"><span class="legend-key b">B</span> Latest</span>
+          </div>
+        </div>
+        <div id="timeline" class="timeline" role="list"></div>
+      </section>
+    </div>
+    <script src="/static/app.js"></script>
+  </body>
+</html>
+
