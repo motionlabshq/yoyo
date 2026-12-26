@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.agent import capture as capture_module
-from sparklvc.platform.config import (
+from yoyo.agent import capture as capture_module
+from yoyo.platform.config import (
     ensure_backup_folder,
     ensure_export_folder,
     ensure_watched_folder,

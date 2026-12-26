@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.agent.watcher import is_design_file, is_ignored_path, is_inside
+from yoyo.agent.watcher import is_design_file, is_ignored_path, is_inside
 
 
 @pytest.mark.parametrize(

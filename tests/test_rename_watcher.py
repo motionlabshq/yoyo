@@ -3,15 +3,15 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from sparklvc.agent.capture import CaptureService, start_capture_watching
-from sparklvc.store import Database, ObjectStore
+from yoyo.agent.capture import CaptureService, start_capture_watching
+from yoyo.store import Database, ObjectStore
 
 
 def test_rename_keeps_the_same_document_and_history(tmp_path: Path) -> None:
     folder = tmp_path / "watched"
     folder.mkdir()
     service = CaptureService(
-        database=Database(tmp_path / "app" / "sparklvc.db"),
+        database=Database(tmp_path / "app" / "yoyo.db"),
         objects=ObjectStore(tmp_path / "app" / "objects"),
         staging_dir=tmp_path / "staging",
         stable_seconds=0.0,

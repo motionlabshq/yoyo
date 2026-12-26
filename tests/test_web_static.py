@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.web import app as web_app
+from yoyo.web import app as web_app
 
 
 def test_static_dir_uses_bundled_ui_when_frozen(
@@ -12,7 +12,7 @@ def test_static_dir_uses_bundled_ui_when_frozen(
 ) -> None:
     monkeypatch.setattr(web_app.sys, "_MEIPASS", str(tmp_path), raising=False)
 
-    assert web_app.static_dir() == tmp_path / "sparklvc" / "web" / "static"
+    assert web_app.static_dir() == tmp_path / "yoyo" / "web" / "static"
 
 
 def test_static_dir_uses_source_ui_when_not_frozen(

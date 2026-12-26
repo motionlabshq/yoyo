@@ -1,4 +1,4 @@
-"""Incremental backups of SparklVC app data and disk-space warnings."""
+"""Incremental backups of Yoyo app data and disk-space warnings."""
 
 from __future__ import annotations
 
@@ -15,7 +15,7 @@ from typing import Any
 from ..store import Database, HashMismatchError, utc_now
 
 LOW_DISK_BYTES = 2 * 1024**3
-BACKUP_NAME = "SparklVC"
+BACKUP_NAME = "Yoyo"
 MANAGED_FILES = ("config.json",)
 MANAGED_DIRS = ("objects", "previews")
 CHUNK_SIZE = 1024 * 1024
@@ -196,7 +196,7 @@ class BackupScheduler:
     def start(self) -> threading.Thread:
         if self.thread is None:
             self.thread = threading.Thread(
-                target=self.run, name="sparklvc-backup", daemon=True
+                target=self.run, name="yoyo-backup", daemon=True
             )
             self.thread.start()
         return self.thread

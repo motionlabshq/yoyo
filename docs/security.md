@@ -1,6 +1,6 @@
 ﻿# Security Notes (WIP)
 
-SparklVC is a local-first desktop application. Its security model is based on local-only access and safe file handling.
+Yoyo is a local-first desktop application. Its security model is based on local-only access and safe file handling.
 
 ## Local-only assumptions
 

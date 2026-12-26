@@ -4,15 +4,15 @@ import asyncio
 import inspect
 from pathlib import Path
 
-from sparklvc.store import Database
-from sparklvc.web import create_app
-from sparklvc.web.server import run_server
+from yoyo.store import Database
+from yoyo.web import create_app
+from yoyo.web.server import run_server
 
 from web_asgi import get_json, request
 
 
 def make_database(tmp_path: Path) -> Database:
-    database = Database(tmp_path / "app" / "sparklvc.db")
+    database = Database(tmp_path / "app" / "yoyo.db")
     first = database.get_or_create_document(r"C:\designs\poster.af", "af")
     database.add_version(first.id, "a" * 64, 10, "2026-12-21T10:00:00+00:00")
     database.add_version(first.id, "b" * 64, 20, "2026-12-21T11:00:00+00:00")
@@ -76,7 +76,7 @@ def test_index_and_preview_file_are_served(tmp_path: Path) -> None:
     preview_status, preview_body = asyncio.run(request(app, "/previews/2.png"))
 
     assert index_status == 200
-    assert b"SparklVC" in index_body
+    assert b"Yoyo" in index_body
     assert b"/static/app.js" in index_body
     assert preview_status == 200
     assert preview_body == b"png"

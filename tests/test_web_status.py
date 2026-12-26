@@ -2,13 +2,13 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from sparklvc.store import Database
-from sparklvc.web import create_app
+from yoyo.store import Database
+from yoyo.web import create_app
 from web_asgi import get_json
 
 
 def test_status_endpoint_exposes_backup_state_and_warnings(tmp_path: Path) -> None:
-    database = Database(tmp_path / "sparklvc.db")
+    database = Database(tmp_path / "yoyo.db")
     status = {
         "backup_enabled": True,
         "backup_folder": str(tmp_path / "backups"),
@@ -26,7 +26,7 @@ def test_status_endpoint_exposes_backup_state_and_warnings(tmp_path: Path) -> No
 
 
 def test_status_endpoint_has_safe_defaults(tmp_path: Path) -> None:
-    database = Database(tmp_path / "sparklvc.db")
+    database = Database(tmp_path / "yoyo.db")
 
     payload = get_json(create_app(database, tmp_path / "previews"), "/api/status")
 

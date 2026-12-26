@@ -1,6 +1,6 @@
 ﻿# Documentation (WIP)
 
-This folder contains starter documentation for SparklVC. It is intentionally rough and will be expanded.
+This folder contains starter documentation for Yoyo. It is intentionally rough and will be expanded.
 
 ## Contents
 
@@ -12,7 +12,7 @@ This folder contains starter documentation for SparklVC. It is intentionally rou
 
 ## Project goals
 
-SparklVC aims to provide:
+Yoyo aims to provide:
 
 - automatic local version history for design files
 - safe restore (new copy, never overwrite originals)

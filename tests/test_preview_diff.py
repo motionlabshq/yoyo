@@ -5,7 +5,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from sparklvc.previews.diff import build_diff
+from yoyo.previews.diff import build_diff
 
 
 def test_changed_pixels_are_highlighted(tmp_path: Path) -> None:

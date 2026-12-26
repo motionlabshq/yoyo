@@ -4,20 +4,20 @@ import subprocess
 import sys
 from pathlib import Path
 
-from sparklvc.platform.instance import InstanceLock
+from yoyo.platform.instance import InstanceLock
 
 
 def test_instance_lock_excludes_a_separate_process_and_releases_cleanly(
     tmp_path: Path,
 ) -> None:
-    path = tmp_path / "app" / "sparklvc.lock"
+    path = tmp_path / "app" / "yoyo.lock"
     first = InstanceLock(path)
     second = InstanceLock(path)
 
     assert first.acquire() is True
     script = (
         "import sys; from pathlib import Path; "
-        "from sparklvc.platform.instance import InstanceLock; "
+        "from yoyo.platform.instance import InstanceLock; "
         "lock = InstanceLock(Path(sys.argv[1])); "
         "acquired = lock.acquire(); print(acquired); lock.release()"
     )

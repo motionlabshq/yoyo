@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from sparklvc.platform import tray
+from yoyo.platform import tray
 
 
 class FakeIcon:
@@ -30,9 +30,9 @@ def test_tray_menu_opens_the_view_and_quits_cleanly() -> None:
         icon_factory=factory,
     )
 
-    assert icon.name == "SparklVC"
-    assert icon.title == "SparklVC"
-    assert [item.text for item in icon.menu] == ["Open SparklVC", "Quit"]
+    assert icon.name == "Yoyo"
+    assert icon.title == "Yoyo"
+    assert [item.text for item in icon.menu] == ["Open Yoyo", "Quit"]
 
     open_item = icon.menu[0]
     open_item.action(icon, open_item)
@@ -53,7 +53,7 @@ def test_tray_shows_low_disk_warning_as_a_disabled_menu_item() -> None:
     )
 
     assert [item.text for item in icon.menu] == [
-        "Open SparklVC",
+        "Open Yoyo",
         "Low disk space: 1.0 GB free",
         "Quit",
     ]

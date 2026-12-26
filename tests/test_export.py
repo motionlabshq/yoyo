@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.export import ExportService
-from sparklvc.store import Database, HashMismatchError, ObjectStore
+from yoyo.export import ExportService
+from yoyo.store import Database, HashMismatchError, ObjectStore
 
 
 def make_data(tmp_path: Path) -> tuple[Path, Database, ObjectStore]:
@@ -20,7 +20,7 @@ def make_data(tmp_path: Path) -> tuple[Path, Database, ObjectStore]:
     (data / "config.json").write_text(
         json.dumps({"schema": 2, "watched_folder": "D:\\designs"}), encoding="utf-8"
     )
-    database = Database(data / "sparklvc.db")
+    database = Database(data / "yoyo.db")
     objects = ObjectStore(data / "objects")
     return data, database, objects
 
@@ -55,9 +55,9 @@ def test_export_writes_history_bundle_and_json_manifest(tmp_path: Path) -> None:
     result = service.export_to(destination)
 
     assert result.path.parent == destination
-    assert result.path.name.startswith("SparklVC-export-")
+    assert result.path.name.startswith("Yoyo-export-")
     assert result.manifest_path == result.path / "manifest.json"
-    assert (result.path / "sparklvc.db").is_file()
+    assert (result.path / "yoyo.db").is_file()
     assert (result.path / "config.json").is_file()
     assert (result.path / "previews" / "1.png").read_bytes() == b"preview bytes"
     assert (
@@ -79,7 +79,7 @@ def test_export_writes_history_bundle_and_json_manifest(tmp_path: Path) -> None:
     assert version["object_path"] == f"objects/{sha256[:2]}/{sha256}"
     assert any(item["path"] == f"objects/{sha256[:2]}/{sha256}" for item in manifest["files"])
 
-    with sqlite3.connect(result.path / "sparklvc.db") as connection:
+    with sqlite3.connect(result.path / "yoyo.db") as connection:
         assert connection.execute("SELECT COUNT(*) FROM versions").fetchone()[0] == 1
 
 

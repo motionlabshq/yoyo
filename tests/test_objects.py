@@ -5,12 +5,12 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.store import HashMismatchError, ObjectStore
+from yoyo.store import HashMismatchError, ObjectStore
 
 
 def test_put_bytes_is_immutable_and_located_by_hash(tmp_path: Path) -> None:
     store = ObjectStore(tmp_path / "objects")
-    data = b"hello sparklvc"
+    data = b"hello yoyo"
     digest = hashlib.sha256(data).hexdigest()
 
     assert store.put_bytes(data) == digest

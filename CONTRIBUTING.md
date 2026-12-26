@@ -1,8 +1,8 @@
-﻿# Contributing to SparklVC
+﻿# Contributing to Yoyo
 
 Thanks for your interest in contributing.
 
-This repository is the open-source version of SparklVC, a local-first version history and visual comparison tool for design files.
+This repository is the open-source version of Yoyo, a local-first version history and visual comparison tool for design files.
 
 ## Before you start
 
@@ -21,7 +21,7 @@ py -3.14 -m venv .venv
 Run the app locally:
 
 ```powershell
-.\.venv\Scripts\python.exe run_sparklvc.py
+.\.venv\Scripts\python.exe run_yoyo.py
 ```
 
 ## Project principles
@@ -61,7 +61,7 @@ When contributing, preserve these core guarantees:
 Please include:
 - Windows version
 - Python version (if running from source)
-- SparklVC version/commit
+- Yoyo version/commit
 - Steps to reproduce
 - Expected vs actual behavior
 - Logs/screenshots (with personal paths redacted as needed)
@@ -69,3 +69,4 @@ Please include:
 ## License
 
 By contributing, you agree that your contributions will be licensed under the Apache License 2.0.
+

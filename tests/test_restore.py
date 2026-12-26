@@ -5,11 +5,11 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.store import Database, HashMismatchError, ObjectStore, RestoreService
+from yoyo.store import Database, HashMismatchError, ObjectStore, RestoreService
 
 
 def make_version(tmp_path: Path) -> tuple[Database, ObjectStore, int, int, bytes]:
-    database = Database(tmp_path / "app" / "sparklvc.db")
+    database = Database(tmp_path / "app" / "yoyo.db")
     objects = ObjectStore(tmp_path / "app" / "objects")
     source = tmp_path / "designs" / "poster.af"
     source.parent.mkdir(parents=True, exist_ok=True)

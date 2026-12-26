@@ -4,7 +4,7 @@ This guide covers local development runs and the Windows packaged EXE flow.
 
 ## Windows (end users / packaged EXE)
 
-1. Download `SparklVC.exe` from the project releases (when available).
+1. Download `Yoyo.exe` from the project releases (when available).
 2. Double-click the EXE.
 3. On first launch, choose:
    - a watched folder (local, non-synced)
@@ -13,7 +13,7 @@ This guide covers local development runs and the Windows packaged EXE flow.
 
 Notes:
 - The packaged app is designed for per-user install (no admin required).
-- App data is stored under `%LOCALAPPDATA%\SparklVC`.
+- App data is stored under `%LOCALAPPDATA%\Yoyo`.
 - Restored files are written as new copies outside the watched folder.
 
 ## Run from source (developers)
@@ -34,7 +34,7 @@ py -3.14 -m venv .venv
 ### Start the app
 
 ```powershell
-.\.venv\Scripts\python.exe run_sparklvc.py
+.\.venv\Scripts\python.exe run_yoyo.py
 ```
 
 Then open `http://127.0.0.1:8765` if it does not open automatically.
@@ -45,10 +45,11 @@ Then open `http://127.0.0.1:8765` if it does not open automatically.
 .\.venv\Scripts\python.exe tools\build_installer.py
 ```
 
-The build script uses PyInstaller and produces `SparklVC.exe` in the selected output directory.
+The build script uses PyInstaller and produces `Yoyo.exe` in the selected output directory.
 
 ## Troubleshooting (basic)
 
-- If the UI does not open, check `%LOCALAPPDATA%\SparklVC\sparklvc.log`.
+- If the UI does not open, check `%LOCALAPPDATA%\Yoyo\yoyo.log`.
 - If a folder cannot be selected, make sure it is local and not inside protected/app-data locations.
 - If previews are missing, confirm the format is supported and the file was saved by the real design app.
+

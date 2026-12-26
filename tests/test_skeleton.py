@@ -1,13 +1,13 @@
 from importlib import import_module
 
 MODULES = (
-    "sparklvc",
-    "sparklvc.agent",
-    "sparklvc.store",
-    "sparklvc.previews",
-    "sparklvc.web",
-    "sparklvc.export",
-    "sparklvc.platform",
+    "yoyo",
+    "yoyo.agent",
+    "yoyo.store",
+    "yoyo.previews",
+    "yoyo.web",
+    "yoyo.export",
+    "yoyo.platform",
 )
 
 

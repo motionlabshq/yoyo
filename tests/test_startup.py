@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.platform import startup
+from yoyo.platform import startup
 
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows startup folder")
@@ -18,20 +18,20 @@ def test_startup_dir_uses_user_appdata(tmp_path: Path, monkeypatch: pytest.Monke
 
 
 def test_shortcut_command_quotes_all_paths(tmp_path: Path) -> None:
-    shortcut = tmp_path / "SparklVC's startup.lnk"
+    shortcut = tmp_path / "Yoyo's startup.lnk"
     target = Path("C:/Program Files/Python/python.exe")
     workdir = tmp_path / "Project X"
     icon = tmp_path / "icon.ico"
 
     command = startup.shortcut_command(
-        shortcut, target, "-m sparklvc.platform.app", workdir, icon=icon
+        shortcut, target, "-m yoyo.platform.app", workdir, icon=icon
     )
 
     assert command[0].lower().endswith("powershell.exe")
     assert "WScript.Shell" in command[-1]
-    assert "SparklVC''s startup.lnk" in command[-1]
+    assert "Yoyo''s startup.lnk" in command[-1]
     assert str(target) in command[-1]
-    assert "-m sparklvc.platform.app" in command[-1]
+    assert "-m yoyo.platform.app" in command[-1]
     assert "Project X" in command[-1]
     assert "$s.IconLocation =" in command[-1]
     assert "icon.ico" in command[-1]
@@ -48,11 +48,11 @@ def test_enable_start_with_windows_invokes_the_shortcut_command(tmp_path: Path) 
         startup_dir_path=tmp_path / "startup",
         runner=runner,
         target=Path("C:/Python/python.exe"),
-        arguments="-m sparklvc.platform.app",
+        arguments="-m yoyo.platform.app",
         workdir=tmp_path,
     )
 
-    assert path == tmp_path / "startup" / "SparklVC.lnk"
+    assert path == tmp_path / "startup" / "Yoyo.lnk"
     assert len(calls) == 1
     assert calls[0][1]["check"] is True
     assert "CreateShortcut" in calls[0][0][-1]
@@ -62,4 +62,4 @@ def test_default_launch_arguments_point_to_the_platform_app() -> None:
     target, arguments = startup.launch_target()
 
     assert target == Path(sys.executable)
-    assert arguments == "-m sparklvc.platform.app"
+    assert arguments == "-m yoyo.platform.app"

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.platform import installer
+from yoyo.platform import installer
 
 
 def test_installed_executable_uses_local_app_data(tmp_path: Path) -> None:
@@ -56,7 +56,7 @@ def test_desktop_dir_falls_back_to_onedrive_desktop(
 def test_ensure_installed_copies_once_and_creates_start_menu_shortcut(
     tmp_path: Path,
 ) -> None:
-    source = tmp_path / "downloads" / "SparklVC.exe"
+    source = tmp_path / "downloads" / "Yoyo.exe"
     source.parent.mkdir()
     source.write_bytes(b"one-file exe")
     local = tmp_path / "local"
@@ -79,11 +79,11 @@ def test_ensure_installed_copies_once_and_creates_start_menu_shortcut(
     assert result.installed is True
     assert result.executable == target
     assert target.read_bytes() == b"one-file exe"
-    assert result.shortcut == start_menu / "SparklVC.lnk"
+    assert result.shortcut == start_menu / "Yoyo.lnk"
     assert len(calls) == 1
     assert str(target) in calls[0][0][-1]
     assert "IconLocation" in calls[0][0][-1]
-    assert "SparklVC" in calls[0][0][-1]
+    assert "Yoyo" in calls[0][0][-1]
     assert calls[0][1]["check"] is True
 
 
@@ -106,14 +106,14 @@ def test_ensure_installed_is_idempotent(tmp_path: Path) -> None:
     )
 
     assert result.installed is False
-    assert result.shortcut == tmp_path / "start menu" / "SparklVC.lnk"
+    assert result.shortcut == tmp_path / "start menu" / "Yoyo.lnk"
     assert len(calls) == 1
-    assert not (tmp_path / "desktop" / "SparklVC.lnk").exists()
+    assert not (tmp_path / "desktop" / "Yoyo.lnk").exists()
     assert target.read_bytes() == b"installed exe"
 
 
 def test_ensure_installed_never_overwrites_an_existing_executable(tmp_path: Path) -> None:
-    source = tmp_path / "SparklVC.exe"
+    source = tmp_path / "Yoyo.exe"
     source.write_bytes(b"new exe")
     local = tmp_path / "local"
     target = installer.installed_executable(local)
@@ -129,12 +129,12 @@ def test_ensure_installed_never_overwrites_an_existing_executable(tmp_path: Path
 
     assert result.installed is False
     assert result.executable == target
-    assert result.shortcut == tmp_path / "start menu" / "SparklVC.lnk"
+    assert result.shortcut == tmp_path / "start menu" / "Yoyo.lnk"
     assert target.read_bytes() == b"old exe"
 
 
 def test_ensure_frozen_install_relaunches_the_installed_copy(tmp_path: Path) -> None:
-    source = tmp_path / "downloads" / "SparklVC.exe"
+    source = tmp_path / "downloads" / "Yoyo.exe"
     source.parent.mkdir()
     source.write_bytes(b"one-file exe")
     launched: list[list[str]] = []

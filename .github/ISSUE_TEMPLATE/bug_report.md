@@ -17,7 +17,7 @@ labels: bug
 ## Environment
 
 - OS (Windows version):
-- SparklVC version/commit:
+- Yoyo version/commit:
 - Running from source or packaged EXE:
 
 ## Logs / screenshots

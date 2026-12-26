@@ -5,16 +5,16 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.previews import PreviewResult
-from sparklvc.previews.af import extract_preview
-from sparklvc.previews.service import PreviewService
-from sparklvc.store import Database, ObjectStore
+from yoyo.previews import PreviewResult
+from yoyo.previews.af import extract_preview
+from yoyo.previews.service import PreviewService
+from yoyo.store import Database, ObjectStore
 
 SAMPLE = Path(__file__).resolve().parents[1] / "samples" / "Instagram.af"
 
 
 def make_service(tmp_path: Path, **kwargs: object) -> PreviewService:
-    database = Database(tmp_path / "app" / "sparklvc.db")
+    database = Database(tmp_path / "app" / "yoyo.db")
     objects = ObjectStore(tmp_path / "app" / "objects")
     return PreviewService(
         database=database,

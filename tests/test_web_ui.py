@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from sparklvc.web import app as web_app
+from yoyo.web import app as web_app
 
 
 def static_files() -> dict[str, str]:
@@ -123,12 +123,12 @@ def test_ui_theme_bootstrap_toggle_and_shared_dark_tokens() -> None:
     assert html.index('id="toggle-theme"') < html.index('id="export-history"')
     assert 'class="theme-icon icon-sun"' in html
     assert 'class="theme-icon icon-moon"' in html
-    assert html.index('localStorage.getItem("sparklvc-theme")') < html.index(
+    assert html.index('localStorage.getItem("yoyo-theme")') < html.index(
         '<link rel="stylesheet"'
     )
     assert 'window.matchMedia?.("(prefers-color-scheme: dark)")' in html
     assert 'saved === "light" || saved === "dark"' in html
-    assert 'localStorage.setItem("sparklvc-theme", selected)' in script
+    assert 'localStorage.setItem("yoyo-theme", selected)' in script
     assert 'setTheme(rootElement.dataset.theme === "dark" ? "light" : "dark")' in script
     assert 'setAttribute("aria-pressed", String(dark))' in script
     assert ':root[data-theme="dark"]' in css

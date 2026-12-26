@@ -2,11 +2,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from sparklvc.store import Database
+from yoyo.store import Database
 
 
 def test_rename_by_file_id_keeps_document_and_versions(tmp_path: Path) -> None:
-    database = Database(tmp_path / "app" / "sparklvc.db")
+    database = Database(tmp_path / "app" / "yoyo.db")
     try:
         file_id = "volume-index-1"
         original = database.get_or_create_document(
@@ -28,7 +28,7 @@ def test_rename_by_file_id_keeps_document_and_versions(tmp_path: Path) -> None:
 
 
 def test_existing_document_gains_file_id(tmp_path: Path) -> None:
-    database = Database(tmp_path / "app" / "sparklvc.db")
+    database = Database(tmp_path / "app" / "yoyo.db")
     try:
         path = r"C:\designs\poster.af"
         without_id = database.get_or_create_document(path, "af")

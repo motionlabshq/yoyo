@@ -4,23 +4,23 @@ import asyncio
 import json
 from pathlib import Path
 
-from sparklvc.agent.capture import CaptureService
-from sparklvc.agent.rescan import rescan_folder
-from sparklvc.platform.config import (
+from yoyo.agent.capture import CaptureService
+from yoyo.agent.rescan import rescan_folder
+from yoyo.platform.config import (
     ensure_startup_setup,
     load_config,
     save_untracked_files,
     save_watched_folder,
 )
-from sparklvc.store import Database, ObjectStore
-from sparklvc.web import create_app
+from yoyo.store import Database, ObjectStore
+from yoyo.web import create_app
 
 from web_asgi import request
 
 
 def make_service(tmp_path: Path) -> CaptureService:
     return CaptureService(
-        database=Database(tmp_path / "app" / "sparklvc.db"),
+        database=Database(tmp_path / "app" / "yoyo.db"),
         objects=ObjectStore(tmp_path / "app" / "objects"),
         staging_dir=tmp_path / "staging",
         stable_seconds=0.0,
@@ -160,7 +160,7 @@ def test_rescan_skips_untracked_files_but_captures_others(tmp_path: Path) -> Non
 
 def test_watcher_handler_ignores_untracked_files(tmp_path: Path) -> None:
     from watchdog.events import FileCreatedEvent
-    from sparklvc.agent.watcher import DesignFileHandler
+    from yoyo.agent.watcher import DesignFileHandler
 
     folder = tmp_path / "watched"
     folder.mkdir()
@@ -179,7 +179,7 @@ def test_watcher_handler_ignores_untracked_files(tmp_path: Path) -> None:
 
 def test_watcher_checks_tracking_state_when_each_event_arrives(tmp_path: Path) -> None:
     from watchdog.events import FileCreatedEvent
-    from sparklvc.agent.watcher import DesignFileHandler
+    from yoyo.agent.watcher import DesignFileHandler
 
     folder = tmp_path / "watched"
     folder.mkdir()
@@ -209,7 +209,7 @@ def make_tracking_app(
     (folder / "Design Project 1" / "CustomStudio.af").write_bytes(b"one")
     (folder / "cover.psd").write_bytes(b"two")
     (folder / "notes.txt").write_bytes(b"notes")
-    database = Database(tmp_path / "app" / "sparklvc.db")
+    database = Database(tmp_path / "app" / "yoyo.db")
     objects = ObjectStore(tmp_path / "app" / "objects")
     config_path = tmp_path / "app" / "config.json"
     save_untracked_files(["cover.psd"], config_path)
@@ -298,7 +298,7 @@ def test_track_endpoint_toggles_tracking_and_filters_documents(tmp_path: Path) -
     token = app.state.session_token.encode("utf-8")
     headers = {
         b"host": b"127.0.0.1:8000",
-        b"x-sparklvc-token": token,
+        b"x-yoyo-token": token,
         b"content-type": b"application/json",
     }
 
@@ -351,7 +351,7 @@ def test_track_endpoint_rejects_paths_outside_watched_folder(tmp_path: Path) -> 
             method="POST",
             headers={
                 b"host": b"127.0.0.1:8000",
-                b"x-sparklvc-token": token,
+                b"x-yoyo-token": token,
                 b"content-type": b"application/json",
             },
             body=b'{"path":"../outside.af","tracked":true}',
@@ -370,7 +370,7 @@ def test_track_endpoint_rejects_missing_file(tmp_path: Path) -> None:
             method="POST",
             headers={
                 b"host": b"127.0.0.1:8000",
-                b"x-sparklvc-token": app.state.session_token.encode("utf-8"),
+                b"x-yoyo-token": app.state.session_token.encode("utf-8"),
                 b"content-type": b"application/json",
             },
             body=b'{"path":"missing.af","tracked":true}',

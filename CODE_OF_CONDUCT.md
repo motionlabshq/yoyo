@@ -2,7 +2,7 @@
 
 ## Our Pledge
 
-We want SparklVC to be an open, welcoming, and harassment-free project for everyone, regardless of age, body size, disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
+We want Yoyo to be an open, welcoming, and harassment-free project for everyone, regardless of age, body size, disability, ethnicity, sex characteristics, gender identity and expression, level of experience, education, socio-economic status, nationality, personal appearance, race, religion, or sexual identity and orientation.
 
 ## Our Standards
 

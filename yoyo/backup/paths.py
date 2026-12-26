@@ -54,7 +54,7 @@ def validate_backup_folder(
     excluded_folders: Iterable[Path] | None = None,
     system_drive: str | None = None,
 ) -> Path:
-    """Accept only an existing local folder that is separate from SparklVC data."""
+    """Accept only an existing local folder that is separate from Yoyo data."""
     candidate = Path(folder).expanduser()
     if not is_non_system_local_folder(candidate, system_drive=system_drive):
         raise ValueError(

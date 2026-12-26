@@ -40,7 +40,7 @@ def _ensure_frozen_streams(data: Path) -> None:
     """Give a windowed build a log file instead of missing console streams."""
     if sys.stdout is not None and sys.stderr is not None:
         return
-    handle = (data / "sparklvc.log").open("a", encoding="utf-8")
+    handle = (data / "yoyo.log").open("a", encoding="utf-8")
     if sys.stdout is None:
         sys.stdout = handle
     if sys.stderr is None:
@@ -68,9 +68,9 @@ def main(
     data = Path(data_dir) if data_dir is not None else app_data_dir()
     data.mkdir(parents=True, exist_ok=True)
     _ensure_frozen_streams(data)
-    instance_lock = InstanceLock(data / "sparklvc.lock")
+    instance_lock = InstanceLock(data / "yoyo.lock")
     if not instance_lock.acquire():
-        logger.info("SparklVC is already running; ignoring duplicate launch")
+        logger.info("Yoyo is already running; ignoring duplicate launch")
         return
     try:
         config = ensure_startup_setup(config_path, excluded_folders=(data,))
@@ -84,7 +84,7 @@ def main(
     if not is_start_with_windows_enabled():
         enable_start_with_windows()
 
-    database = Database(data / "sparklvc.db")
+    database = Database(data / "yoyo.db")
     objects = ObjectStore(data / "objects")
     previews = data / "previews"
     preview_service = PreviewService(database, objects, previews)
@@ -97,7 +97,7 @@ def main(
         threading.Thread(
             target=preview_service.process_version,
             args=(version_id,),
-            name=f"sparklvc-preview-{version_id}",
+            name=f"yoyo-preview-{version_id}",
             daemon=True,
         ).start()
 
@@ -126,7 +126,7 @@ def main(
             threading.Thread(
                 target=capture_tracked_file,
                 args=(path,),
-                name=f"sparklvc-track-{path.name}",
+                name=f"yoyo-track-{path.name}",
                 daemon=True,
             ).start()
 

@@ -1,7 +1,7 @@
 ﻿"""
 Local development / packaged-app entry point.
 
-Running this module starts the SparklVC desktop app:
+Running this module starts the Yoyo desktop app:
 - ensures local app data/config exist
 - starts folder watching and capture services
 - serves the local web UI on 127.0.0.1
@@ -10,7 +10,7 @@ Running this module starts the SparklVC desktop app:
 This file is also used as the PyInstaller entry script target.
 """
 
-from sparklvc.platform.app import main
+from yoyo.platform.app import main
 
 
 if __name__ == "__main__":

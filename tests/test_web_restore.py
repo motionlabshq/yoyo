@@ -8,17 +8,17 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.store import Database, ObjectStore
-from sparklvc.web import create_app
+from yoyo.store import Database, ObjectStore
+from yoyo.web import create_app
 
 from web_asgi import request
 
-STATIC = Path(__file__).resolve().parents[1] / "sparklvc" / "web" / "static"
+STATIC = Path(__file__).resolve().parents[1] / "yoyo" / "web" / "static"
 RESTORE_PATH = "/api/documents/1/versions/1/restore"
 
 
 def make_restore_app(tmp_path: Path) -> tuple[object, Database, Path, bytes]:
-    database = Database(tmp_path / "app" / "sparklvc.db")
+    database = Database(tmp_path / "app" / "yoyo.db")
     objects = ObjectStore(tmp_path / "app" / "objects")
     source = tmp_path / "designs" / "poster.af"
     source.parent.mkdir(parents=True, exist_ok=True)
@@ -41,7 +41,7 @@ def make_restore_app(tmp_path: Path) -> tuple[object, Database, Path, bytes]:
 def served_session_token(app: object) -> str:
     status, body = asyncio.run(request(app, "/"))
     assert status == 200
-    match = re.search(rb'name="sparklvc-session" content="([^"]+)"', body)
+    match = re.search(rb'name="yoyo-session" content="([^"]+)"', body)
     assert match is not None
     token = match.group(1).decode("utf-8")
     assert token and token != "__SESSION_TOKEN__"
@@ -69,7 +69,7 @@ def test_restore_with_token_writes_a_new_file(tmp_path: Path) -> None:
             method="POST",
             headers={
                 b"host": b"127.0.0.1:8000",
-                b"x-sparklvc-token": token.encode("utf-8"),
+                b"x-yoyo-token": token.encode("utf-8"),
             },
         )
     )
@@ -90,7 +90,7 @@ def test_index_injects_a_session_token(tmp_path: Path) -> None:
     status, body = asyncio.run(request(app, "/"))
 
     assert status == 200
-    assert b'name="sparklvc-session"' in body
+    assert b'name="yoyo-session"' in body
     assert b"__SESSION_TOKEN__" not in body
     database.close()
 
@@ -99,11 +99,11 @@ def test_ui_restores_without_typing_a_name() -> None:
     index = (STATIC / "index.html").read_text(encoding="utf-8")
     script = (STATIC / "app.js").read_text(encoding="utf-8")
 
-    assert 'name="sparklvc-session"' in index
+    assert 'name="yoyo-session"' in index
     assert "__SESSION_TOKEN__" in index
     assert 'type="text"' not in index
     assert "/restore" in script
-    assert "x-sparklvc-token" in script
+    assert "x-yoyo-token" in script
 
 
 def test_status_exposes_restored_folder(tmp_path: Path) -> None:
@@ -130,7 +130,7 @@ def test_restore_response_includes_restored_folder(tmp_path: Path) -> None:
             method="POST",
             headers={
                 b"host": b"127.0.0.1:8000",
-                b"x-sparklvc-token": token.encode("utf-8"),
+                b"x-yoyo-token": token.encode("utf-8"),
             },
         )
     )
@@ -155,7 +155,7 @@ def test_open_restored_folder_requires_a_session_token(tmp_path: Path) -> None:
 def test_open_restored_folder_opens_the_folder_with_token(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    from sparklvc.web import app as web_module
+    from yoyo.web import app as web_module
 
     app, database, restored_dir, _ = make_restore_app(tmp_path)
     token = served_session_token(app)
@@ -171,7 +171,7 @@ def test_open_restored_folder_opens_the_folder_with_token(
             method="POST",
             headers={
                 b"host": b"127.0.0.1:8000",
-                b"x-sparklvc-token": token.encode("utf-8"),
+                b"x-yoyo-token": token.encode("utf-8"),
             },
         )
     )

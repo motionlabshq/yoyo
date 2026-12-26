@@ -24,13 +24,13 @@ def static_dir() -> Path:
     """Find the web UI in source or inside the PyInstaller bundle."""
     bundle = getattr(sys, "_MEIPASS", None)
     if bundle:
-        return Path(bundle) / "sparklvc" / "web" / "static"
+        return Path(bundle) / "yoyo" / "web" / "static"
     return Path(__file__).parent / "static"
 
 
 STATIC_DIR = static_dir()
 ALLOWED_HOSTS = {"127.0.0.1", "localhost", "::1"}
-SESSION_HEADER = "x-sparklvc-token"
+SESSION_HEADER = "x-yoyo-token"
 
 
 def open_folder(folder: Path) -> None:
@@ -232,7 +232,7 @@ def create_app(
         )
         return payload, result.image_bytes
 
-    app = FastAPI(title="SparklVC", docs_url=None, redoc_url=None)
+    app = FastAPI(title="Yoyo", docs_url=None, redoc_url=None)
     app.add_middleware(LocalHostMiddleware)
     app.state.session_token = token
 

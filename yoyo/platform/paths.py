@@ -6,12 +6,12 @@ import os
 import sys
 from pathlib import Path
 
-APP_DATA_FOLDER = "SparklVC"
-DATABASE_FILE = "sparklvc.db"
+APP_DATA_FOLDER = "Yoyo"
+DATABASE_FILE = "yoyo.db"
 
 
 def app_data_dir() -> Path:
-    """Return the per-user SparklVC data directory without creating it."""
+    """Return the per-user Yoyo data directory without creating it."""
     if sys.platform == "win32":
         local_app_data = os.environ.get("LOCALAPPDATA")
         if local_app_data:

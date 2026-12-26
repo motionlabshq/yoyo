@@ -1,4 +1,4 @@
-﻿"""Web layer for SparklVC.
+﻿"""Web layer for Yoyo.
 
 This package exposes:
 - `create_app(...)` to build the local FastAPI application

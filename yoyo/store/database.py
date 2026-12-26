@@ -60,7 +60,7 @@ def utc_now() -> str:
 
 
 class Database:
-    """Owns the SQLite connection and the SparklVC schema."""
+    """Owns the SQLite connection and the Yoyo schema."""
 
     SCHEMA = """
     CREATE TABLE IF NOT EXISTS documents (

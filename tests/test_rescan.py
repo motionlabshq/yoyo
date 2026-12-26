@@ -6,14 +6,14 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.agent.rescan import rescan_folder
-from sparklvc.agent.capture import CaptureService
-from sparklvc.store import Database, ObjectStore
+from yoyo.agent.rescan import rescan_folder
+from yoyo.agent.capture import CaptureService
+from yoyo.store import Database, ObjectStore
 
 
 def make_service(tmp_path: Path) -> CaptureService:
     return CaptureService(
-        database=Database(tmp_path / "app" / "sparklvc.db"),
+        database=Database(tmp_path / "app" / "yoyo.db"),
         objects=ObjectStore(tmp_path / "app" / "objects"),
         staging_dir=tmp_path / "staging",
         stable_seconds=0.0,
@@ -81,7 +81,7 @@ def test_rescan_retries_failed_file_and_continues_after_another_failure(
 
 def test_rescan_ignores_excluded_folder(tmp_path: Path) -> None:
     folder = tmp_path / "watched"
-    excluded = folder / "SparklVC"
+    excluded = folder / "Yoyo"
     excluded.mkdir(parents=True)
     (excluded / "hidden.af").write_bytes(b"hidden")
     service = make_service(tmp_path)

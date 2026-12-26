@@ -1,5 +1,5 @@
 ﻿<!--
-  SparklVC local web UI shell.
+  Yoyo local web UI shell.
 
   This is a static HTML file served by the local FastAPI app.
   The page is intentionally framework-free: app.js handles state/rendering and
@@ -9,14 +9,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="sparklvc-session" content="__SESSION_TOKEN__" />
+    <meta name="yoyo-session" content="__SESSION_TOKEN__" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>SparklVC - Version History</title>
+    <title>Yoyo - Version History</title>
     <script>
       (() => {
         let theme = "light";
         try {
-          const saved = localStorage.getItem("sparklvc-theme");
+          const saved = localStorage.getItem("yoyo-theme");
           if (saved === "light" || saved === "dark") theme = saved;
           else if (window.matchMedia?.("(prefers-color-scheme: dark)").matches) theme = "dark";
         } catch (_) {
@@ -32,7 +32,7 @@
       <header class="app-header">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">S</span>
-          <h1>SparklVC</h1>
+          <h1>Yoyo</h1>
         </div>
         <div class="header-document" aria-live="polite">
           <span id="header-document-name" class="header-document-name" title="No document open">No document open</span>

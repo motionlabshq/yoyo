@@ -5,11 +5,11 @@ import threading
 import time
 from pathlib import Path
 
-from sparklvc.store import Database, Version
+from yoyo.store import Database, Version
 
 
 def make_database(tmp_path: Path) -> Database:
-    return Database(tmp_path / "app" / "sparklvc.db")
+    return Database(tmp_path / "app" / "yoyo.db")
 
 
 def test_initializes_wal_schema(tmp_path: Path) -> None:
@@ -30,7 +30,7 @@ def test_initializes_wal_schema(tmp_path: Path) -> None:
 
 
 def test_concurrent_database_writer_waits_for_existing_write_lock(tmp_path: Path) -> None:
-    path = tmp_path / "app" / "sparklvc.db"
+    path = tmp_path / "app" / "yoyo.db"
     first = Database(path)
     second = Database(path, busy_timeout_ms=2_000)
     document = first.get_or_create_document("poster.af", "af")
@@ -79,7 +79,7 @@ def test_concurrent_database_writer_waits_for_existing_write_lock(tmp_path: Path
 
 
 def test_locked_write_rolls_back_so_connection_can_retry(tmp_path: Path) -> None:
-    path = tmp_path / "app" / "sparklvc.db"
+    path = tmp_path / "app" / "yoyo.db"
     database = Database(path, busy_timeout_ms=50)
     document = database.get_or_create_document("poster.af", "af")
     blocker = sqlite3.connect(path, timeout=1, isolation_level=None)

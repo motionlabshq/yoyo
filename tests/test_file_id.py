@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from sparklvc.platform.file_id import file_identity
+from yoyo.platform.file_id import file_identity
 
 
 def test_file_identity_survives_rename(tmp_path: Path) -> None:

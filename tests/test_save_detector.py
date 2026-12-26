@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.agent.save_detector import (
+from yoyo.agent.save_detector import (
     FileChangedDuringCopy,
     FileSnapshot,
     capture_stable_file,

@@ -273,7 +273,7 @@ def ensure_startup_setup(
     from .folder_picker import native_folder_dialog
 
     selected_watched = (watched_dialog or native_folder_dialog)(
-        title="Choose the folder SparklVC should watch",
+        title="Choose the folder Yoyo should watch",
         initial=config.watched_folder,
     )
     if selected_watched:

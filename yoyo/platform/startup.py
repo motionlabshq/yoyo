@@ -1,4 +1,4 @@
-"""Per-user Windows startup shortcut for SparklVC."""
+"""Per-user Windows startup shortcut for Yoyo."""
 
 from __future__ import annotations
 
@@ -8,8 +8,8 @@ import sys
 from collections.abc import Callable
 from pathlib import Path
 
-APP_MODULE = "sparklvc.platform.app"
-SHORTCUT_NAME = "SparklVC.lnk"
+APP_MODULE = "yoyo.platform.app"
+SHORTCUT_NAME = "Yoyo.lnk"
 Runner = Callable[..., object]
 
 
@@ -41,7 +41,7 @@ def shortcut_command(
     workdir: Path,
     *,
     icon: Path | None = None,
-    description: str = "SparklVC - local version history for design files",
+    description: str = "Yoyo - local version history for design files",
 ) -> list[str]:
     """Build a PowerShell command that writes one .lnk file."""
     lines = [
@@ -70,7 +70,7 @@ def enable_start_with_windows(
     arguments: str | None = None,
     workdir: Path | None = None,
 ) -> Path:
-    """Create or refresh only SparklVC's own per-user Startup shortcut."""
+    """Create or refresh only Yoyo's own per-user Startup shortcut."""
     directory = Path(startup_dir_path) if startup_dir_path is not None else startup_dir()
     directory.mkdir(parents=True, exist_ok=True)
     shortcut = directory / SHORTCUT_NAME

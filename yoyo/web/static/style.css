@@ -1,5 +1,5 @@
 ﻿/*
-  SparklVC web UI styles.
+  Yoyo web UI styles.
 
   Design notes:
   - Light theme tokens are defined on :root.
@@ -7,7 +7,7 @@
   - Components use shared CSS variables so both themes stay consistent.
   - The UI is intentionally framework-free and avoids build tooling.
 */
-/* SparklVC - minimalist neobrutalist workspace */
+/* Yoyo - minimalist neobrutalist workspace */
 
 :root {
   color-scheme: light;

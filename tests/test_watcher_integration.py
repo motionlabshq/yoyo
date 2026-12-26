@@ -3,7 +3,7 @@ from __future__ import annotations
 import time
 from pathlib import Path
 
-from sparklvc.agent.watcher import WatchEvent, start_watching
+from yoyo.agent.watcher import WatchEvent, start_watching
 
 
 def wait_for(events: list[WatchEvent], kind: str, timeout: float = 5.0) -> WatchEvent:

@@ -2,16 +2,16 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from sparklvc.store import Database
-from sparklvc.web import create_app
+from yoyo.store import Database
+from yoyo.web import create_app
 
 from web_asgi import get_json
 
-STATIC = Path(__file__).resolve().parents[1] / "sparklvc" / "web" / "static"
+STATIC = Path(__file__).resolve().parents[1] / "yoyo" / "web" / "static"
 
 
 def make_overlay_database(tmp_path: Path) -> Database:
-    database = Database(tmp_path / "app" / "sparklvc.db")
+    database = Database(tmp_path / "app" / "yoyo.db")
     document = database.get_or_create_document(r"C:\designs\poster.af", "af")
     database.add_version(document.id, "a" * 64, 10, "2026-12-21T10:00:00+00:00")
     database.add_version(document.id, "b" * 64, 20, "2026-12-21T11:00:00+00:00")

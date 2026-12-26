@@ -1,6 +1,6 @@
-﻿# SparklVC (Open Source)
+﻿# Yoyo (Open Source)
 
-SparklVC is a local-first version history and visual comparison tool for design files.
+Yoyo is a local-first version history and visual comparison tool for design files.
 
 It watches a folder you choose, captures immutable file versions when saves settle, and gives you a simple local web UI to compare versions side-by-side and restore a previous copy safely.
 
@@ -37,7 +37,7 @@ Only claim format support after testing files produced by the real application.
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe run_sparklvc.py
+.\.venv\Scripts\python.exe run_yoyo.py
 ```
 
 The app starts a local server (default: `http://127.0.0.1:8765`) and opens the UI.
@@ -66,7 +66,7 @@ The app starts a local server (default: `http://127.0.0.1:8765`) and opens the U
 ## Project layout
 
 ```text
-sparklvc/
+yoyo/
   agent/      File watching, save detection, capture/rescan
   store/      SQLite metadata DB, object store, restore logic
   previews/   Preview extraction and diff rendering
@@ -81,7 +81,7 @@ tools/        Build scripts
 
 ## Safety model
 
-- SparklVC does **not** modify, move, rename, or delete source design files.
+- Yoyo does **not** modify, move, rename, or delete source design files.
 - Stored version objects are immutable and hash-verified.
 - Restore writes a **new file** and never overwrites the original.
 - The web API is local-host only and write actions require a session token.
@@ -89,10 +89,10 @@ tools/        Build scripts
 
 ## Configuration and data locations
 
-Default local app data (Windows): `%LOCALAPPDATA%\SparklVC`
+Default local app data (Windows): `%LOCALAPPDATA%\Yoyo`
 
 Typical contents:
-- `sparklvc.db` (SQLite metadata)
+- `yoyo.db` (SQLite metadata)
 - `objects/` (immutable file objects)
 - `previews/` (generated previews)
 - `config.json` (local settings)
@@ -117,3 +117,4 @@ Contributions are welcome. Please read:
 ## License
 
 Licensed under the [Apache License 2.0](LICENSE).
+

@@ -1,4 +1,4 @@
-"""Per-user process lock to keep two SparklVC agents off the same database."""
+"""Per-user process lock to keep two Yoyo agents off the same database."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ class InstanceLock:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         identity = str(self.path.resolve()).casefold().encode("utf-8")
         suffix = hashlib.sha256(identity).hexdigest()[:32]
-        semaphore_name = f"Global\\SparklVC-{suffix}"
+        semaphore_name = f"Global\\Yoyo-{suffix}"
         kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
         create_semaphore = kernel32.CreateSemaphoreW
         create_semaphore.argtypes = (

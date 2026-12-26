@@ -1,4 +1,4 @@
-"""Build the per-user, one-file Windows SparklVC executable with PyInstaller."""
+"""Build the per-user, one-file Windows Yoyo executable with PyInstaller."""
 
 from __future__ import annotations
 
@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import Callable
 
 ROOT = Path(__file__).resolve().parents[1]
-APP_NAME = "SparklVC"
+APP_NAME = "Yoyo"
 EXECUTABLE_NAME = f"{APP_NAME}.exe" if os.name == "nt" else APP_NAME
-ENTRY_POINT = "run_sparklvc.py"
-STATIC_TARGET = "sparklvc/web/static"
-ICON_TARGET = "sparklvc/platform"
+ENTRY_POINT = "run_yoyo.py"
+STATIC_TARGET = "yoyo/web/static"
+ICON_TARGET = "yoyo/platform"
 COLLECT_ALL = ("pystray", "pypdfium2", "psd_tools", "watchdog", "uvicorn")
 HIDDEN_IMPORTS = (
     "tkinter",
@@ -37,8 +37,8 @@ def build_command(
     root = Path(source_root)
     dist = Path(output_dir) if output_dir is not None else root / "dist"
     build = Path(work_dir) if work_dir is not None else root / "build"
-    static = root / "sparklvc" / "web" / "static"
-    icon = root / "sparklvc" / "platform" / "sparklvc.ico"
+    static = root / "yoyo" / "web" / "static"
+    icon = root / "yoyo" / "platform" / "yoyo.ico"
 
     command = [
         sys.executable,

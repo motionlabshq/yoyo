@@ -1,1 +1,1 @@
-"""Build and packaging tools for SparklVC."""
+"""Build and packaging tools for Yoyo."""

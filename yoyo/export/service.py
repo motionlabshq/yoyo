@@ -1,4 +1,4 @@
-"""Export SparklVC history as a portable bundle with a JSON manifest."""
+"""Export Yoyo history as a portable bundle with a JSON manifest."""
 
 from __future__ import annotations
 
@@ -51,7 +51,7 @@ class ExportService:
             watched_folder=self.watched_folder,
             excluded_folders=self.excluded_folders,
         )
-        stamp = datetime.now(timezone.utc).strftime("SparklVC-export-%Y-%m-%d-%H%M-")
+        stamp = datetime.now(timezone.utc).strftime("Yoyo-export-%Y-%m-%d-%H%M-")
         path = Path(tempfile.mkdtemp(prefix=stamp, dir=root))
         exported_at = utc_now()
         files: list[dict[str, object]] = []

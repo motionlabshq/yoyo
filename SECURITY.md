@@ -22,7 +22,7 @@ We will acknowledge receipt when possible and work on a fix.
 
 ## Security model (important for reporters)
 
-SparklVC is designed as a **local-first desktop tool**:
+Yoyo is designed as a **local-first desktop tool**:
 
 - The web UI/API is intended to bind to localhost (`127.0.0.1`).
 - Write-capable API actions require a local session token.

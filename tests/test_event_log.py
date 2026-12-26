@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from sparklvc.agent.events import EventLogger, WatchEvent
+from yoyo.agent.events import EventLogger, WatchEvent
 
 
 def test_event_logger_writes_json_lines(tmp_path: Path) -> None:

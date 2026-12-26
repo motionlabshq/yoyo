@@ -1,4 +1,4 @@
-"""System tray icon for the local SparklVC agent."""
+"""System tray icon for the local Yoyo agent."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from typing import Any
 
 IconFactory = Callable[[str, object, str, list["TrayMenuItem"]], Any]
 WEB_URL = "http://127.0.0.1:8765/"
-TITLE = "SparklVC"
+TITLE = "Yoyo"
 
 
 @dataclass(frozen=True)
@@ -27,8 +27,8 @@ def icon_path() -> Path | None:
     bundle = getattr(sys, "_MEIPASS", None)
     candidates = []
     if bundle:
-        candidates.append(Path(bundle) / "sparklvc" / "platform" / "sparklvc.ico")
-    candidates.append(Path(__file__).with_name("sparklvc.ico"))
+        candidates.append(Path(bundle) / "yoyo" / "platform" / "yoyo.ico")
+    candidates.append(Path(__file__).with_name("yoyo.ico"))
     for candidate in candidates:
         if candidate.is_file():
             return candidate
@@ -86,7 +86,7 @@ def create_tray_icon(
     def noop(icon: Any, item: Any) -> None:
         return None
 
-    items = [TrayMenuItem("Open SparklVC", open_view)]
+    items = [TrayMenuItem("Open Yoyo", open_view)]
     if warning:
         items.append(TrayMenuItem(warning, noop, enabled=False))
     items.append(TrayMenuItem("Quit", quit_agent))

@@ -1,5 +1,5 @@
 ﻿/**
- * SparklVC web UI controller.
+ * Yoyo web UI controller.
  *
  * This file wires the static HTML UI to the local FastAPI endpoints.
  * It intentionally uses plain browser JavaScript (no framework/build step).
@@ -31,7 +31,7 @@ const exportButton = document.querySelector("#export-history");
 const exportStatus = document.querySelector("#export-status");
 const themeToggleButton = document.querySelector("#toggle-theme");
 const rootElement = document.documentElement;
-const sessionToken = document.querySelector('meta[name="sparklvc-session"]')?.content ?? "";
+const sessionToken = document.querySelector('meta[name="yoyo-session"]')?.content ?? "";
 const headerDocumentName = document.querySelector("#header-document-name");
 const headerDocumentPath = document.querySelector("#header-document-path");
 const sidebar = document.querySelector("#sidebar");
@@ -106,7 +106,7 @@ function setTheme(theme, persist = true) {
   syncThemeButton();
   if (persist) {
     try {
-      localStorage.setItem("sparklvc-theme", selected);
+      localStorage.setItem("yoyo-theme", selected);
     } catch (_) {
       // Keep the current-page selection when storage is unavailable.
     }
@@ -298,7 +298,7 @@ async function updateFileTracking(path, tracked) {
   const response = await fetch("/api/files/track", {
     method: "POST",
     headers: {
-      "x-sparklvc-token": sessionToken,
+      "x-yoyo-token": sessionToken,
       "content-type": "application/json",
     },
     body: JSON.stringify({ path, tracked }),
@@ -372,7 +372,7 @@ async function showRestoredFolder() {
   try {
     const response = await fetch("/api/restored-folder/open", {
       method: "POST",
-      headers: { "x-sparklvc-token": sessionToken },
+      headers: { "x-yoyo-token": sessionToken },
     });
     if (!response.ok) throw new Error((await response.text()) || `${response.status}`);
   } catch (error) {
@@ -388,7 +388,7 @@ async function exportHistory() {
   try {
     const response = await fetch("/api/export", {
       method: "POST",
-      headers: { "x-sparklvc-token": sessionToken },
+      headers: { "x-yoyo-token": sessionToken },
     });
     const body = await response.text();
     if (!response.ok) throw new Error(body || `${response.status}`);
@@ -538,7 +538,7 @@ async function restoreVersion(versionId) {
       `/api/documents/${selection.document.id}/versions/${versionId}/restore`,
       {
         method: "POST",
-        headers: { "x-sparklvc-token": sessionToken },
+        headers: { "x-yoyo-token": sessionToken },
       }
     );
     const body = await response.text();

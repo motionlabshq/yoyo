@@ -4,9 +4,9 @@ import asyncio
 import json
 from pathlib import Path
 
-from sparklvc.export import ExportService
-from sparklvc.store import Database
-from sparklvc.web import create_app
+from yoyo.export import ExportService
+from yoyo.store import Database
+from yoyo.web import create_app
 from web_asgi import request
 
 
@@ -14,7 +14,7 @@ def make_app(tmp_path: Path, export_folder: Path | None) -> object:
     data = tmp_path / "app"
     data.mkdir(exist_ok=True)
     (data / "previews").mkdir(exist_ok=True)
-    database = Database(data / "sparklvc.db")
+    database = Database(data / "yoyo.db")
     destination = tmp_path / "exports"
     destination.mkdir()
     service = ExportService(data, database)
@@ -37,7 +37,7 @@ def test_export_endpoint_writes_a_bundle_with_session_token(tmp_path: Path) -> N
             method="POST",
             headers={
                 b"host": b"127.0.0.1:8000",
-                b"x-sparklvc-token": b"secret-token",
+                b"x-yoyo-token": b"secret-token",
             },
         )
     )
@@ -45,7 +45,7 @@ def test_export_endpoint_writes_a_bundle_with_session_token(tmp_path: Path) -> N
     assert status == 200
     payload = json.loads(body)
     assert Path(payload["manifest_path"]).is_file()
-    assert Path(payload["path"]).name.startswith("SparklVC-export-")
+    assert Path(payload["path"]).name.startswith("Yoyo-export-")
     assert payload["files_copied"] >= 1
 
 
@@ -67,7 +67,7 @@ def test_export_endpoint_reports_missing_folder(tmp_path: Path) -> None:
             method="POST",
             headers={
                 b"host": b"127.0.0.1:8000",
-                b"x-sparklvc-token": b"secret-token",
+                b"x-yoyo-token": b"secret-token",
             },
         )
     )
@@ -80,7 +80,7 @@ def test_export_endpoint_reports_invalid_folder_choice(tmp_path: Path) -> None:
     data = tmp_path / "app"
     data.mkdir(exist_ok=True)
     (data / "previews").mkdir(exist_ok=True)
-    database = Database(data / "sparklvc.db")
+    database = Database(data / "yoyo.db")
     service = ExportService(data, database)
     app = create_app(
         database,
@@ -99,7 +99,7 @@ def test_export_endpoint_reports_invalid_folder_choice(tmp_path: Path) -> None:
             method="POST",
             headers={
                 b"host": b"127.0.0.1:8000",
-                b"x-sparklvc-token": b"secret-token",
+                b"x-yoyo-token": b"secret-token",
             },
         )
     )

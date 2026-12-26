@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.backup.paths import validate_backup_folder
+from yoyo.backup.paths import validate_backup_folder
 
 
 def test_accepts_non_system_local_folder(tmp_path: Path) -> None:
@@ -23,7 +23,7 @@ def test_rejects_system_drive(tmp_path: Path) -> None:
 @pytest.mark.skipif(os.name != "nt", reason="UNC paths are Windows-specific")
 def test_rejects_network_path(tmp_path: Path) -> None:
     with pytest.raises(ValueError, match="local"):
-        validate_backup_folder(Path("\\\\server\\share\\sparklvc"), system_drive="Z:")
+        validate_backup_folder(Path("\\\\server\\share\\yoyo"), system_drive="Z:")
 
 
 def test_rejects_cloud_synced_folder(tmp_path: Path) -> None:

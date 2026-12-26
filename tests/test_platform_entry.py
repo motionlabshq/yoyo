@@ -4,9 +4,9 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.backup import DiskWarning
-from sparklvc.platform import app as entry
-from sparklvc.platform.config import AppConfig
+from yoyo.backup import DiskWarning
+from yoyo.platform import app as entry
+from yoyo.platform.config import AppConfig
 
 
 class FakeDatabase:
@@ -99,7 +99,7 @@ def test_main_wires_watcher_previews_backup_server_and_tray(
         export_folder=export,
         export_setup_complete=True,
     )
-    database = FakeDatabase(tmp_path / "app" / "sparklvc.db")
+    database = FakeDatabase(tmp_path / "app" / "yoyo.db")
     watcher = FakeWatcher()
     preview = FakePreview()
     scheduler = FakeScheduler(object())
@@ -217,7 +217,7 @@ def test_windowed_build_gets_a_log_file_instead_of_console_streams(
 
     assert entry.sys.stdout is not None
     assert entry.sys.stderr is not None
-    assert (tmp_path / "sparklvc.log").is_file()
+    assert (tmp_path / "yoyo.log").is_file()
 
 
 def test_duplicate_launch_exits_before_startup_configuration(

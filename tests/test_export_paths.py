@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from sparklvc.export.paths import validate_export_folder
+from yoyo.export.paths import validate_export_folder
 
 
 def test_accepts_local_folder_on_system_drive(tmp_path: Path) -> None:
@@ -18,7 +18,7 @@ def test_accepts_local_folder_on_system_drive(tmp_path: Path) -> None:
 @pytest.mark.skipif(os.name != "nt", reason="UNC paths are Windows-specific")
 def test_rejects_network_path() -> None:
     with pytest.raises(ValueError, match="local"):
-        validate_export_folder(Path("\\\\server\\share\\sparklvc"))
+        validate_export_folder(Path("\\\\server\\share\\yoyo"))
 
 
 def test_rejects_cloud_synced_folder(tmp_path: Path) -> None:

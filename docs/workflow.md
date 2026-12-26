@@ -21,7 +21,7 @@ Run tests before opening a PR:
 If you changed frontend JS syntax-sensitive code, also run:
 
 ```powershell
-node --check sparklvc/web/static/app.js
+node --check yoyo/web/static/app.js
 ```
 
 ## Commits

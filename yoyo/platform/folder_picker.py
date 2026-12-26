@@ -6,7 +6,7 @@ from pathlib import Path
 
 
 def native_folder_dialog(
-    title: str = "Choose the folder SparklVC should watch",
+    title: str = "Choose the folder Yoyo should watch",
     initial: object = None,
 ) -> str | None:
     """Ask for a local folder using the native chooser, pre-filled if given."""

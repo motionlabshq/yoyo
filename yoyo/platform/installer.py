@@ -1,4 +1,4 @@
-"""Per-user, no-admin installation of the frozen SparklVC executable."""
+"""Per-user, no-admin installation of the frozen Yoyo executable."""
 
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ from pathlib import Path
 from .paths import app_data_dir
 from .startup import shortcut_command
 
-APP_NAME = "SparklVC"
+APP_NAME = "Yoyo"
 EXECUTABLE_NAME = f"{APP_NAME}.exe" if sys.platform == "win32" else APP_NAME
 Runner = Callable[..., object]
 Copier = Callable[[Path, Path], object]
@@ -30,7 +30,7 @@ class InstallResult:
 
 
 def installed_executable(local_app_data: Path | None = None) -> Path:
-    """Return the per-user install location, inside SparklVC app data."""
+    """Return the per-user install location, inside Yoyo app data."""
     root = Path(local_app_data) if local_app_data is not None else app_data_dir()
     return root / "App" / EXECUTABLE_NAME
 

@@ -6,8 +6,8 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from sparklvc.previews import PreviewResult
-from sparklvc.previews.af import (
+from yoyo.previews import PreviewResult
+from yoyo.previews.af import (
     LOW_RES_MIN_HEIGHT,
     LOW_RES_MIN_WIDTH,
     MISSING_REASON,

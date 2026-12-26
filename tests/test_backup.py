@@ -7,8 +7,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from sparklvc.backup import BackupScheduler, BackupService, check_disk_space
-from sparklvc.store import Database, HashMismatchError, ObjectStore
+from yoyo.backup import BackupScheduler, BackupService, check_disk_space
+from yoyo.store import Database, HashMismatchError, ObjectStore
 
 
 def make_data(tmp_path: Path) -> tuple[Path, Database, ObjectStore]:
@@ -20,7 +20,7 @@ def make_data(tmp_path: Path) -> tuple[Path, Database, ObjectStore]:
     (data / "config.json").write_text(
         json.dumps({"schema": 2, "watched_folder": "D:\\designs"}), encoding="utf-8"
     )
-    database = Database(data / "sparklvc.db")
+    database = Database(data / "yoyo.db")
     objects = ObjectStore(data / "objects")
     return data, database, objects
 
@@ -48,11 +48,11 @@ def test_backup_copies_app_data_and_leaves_watched_files_untouched(tmp_path: Pat
     service = BackupService(data, tmp_path / "backup-drive", database=database)
     result = service.backup_once()
 
-    root = tmp_path / "backup-drive" / "SparklVC"
+    root = tmp_path / "backup-drive" / "Yoyo"
     assert result.destination == root
     assert result.files_copied >= 3
     assert result.bytes_copied > 0
-    assert (root / "sparklvc.db").is_file()
+    assert (root / "yoyo.db").is_file()
     assert (root / "config.json").is_file()
     assert (root / "previews").is_dir()
     assert (root / "objects" / sha256[:2] / sha256).read_bytes() == b"first version"
@@ -60,7 +60,7 @@ def test_backup_copies_app_data_and_leaves_watched_files_untouched(tmp_path: Pat
     assert not (root / "restored").exists()
     assert original.read_bytes() == b"designer original"
 
-    with sqlite3.connect(root / "sparklvc.db") as connection:
+    with sqlite3.connect(root / "yoyo.db") as connection:
         assert connection.execute("SELECT COUNT(*) FROM versions").fetchone()[0] == 1
 
 
@@ -78,10 +78,10 @@ def test_backup_is_incremental(tmp_path: Path) -> None:
     )
     service.backup_once()
 
-    root = tmp_path / "backup-drive" / "SparklVC"
+    root = tmp_path / "backup-drive" / "Yoyo"
     assert (root / "objects" / first[:2] / first).is_file()
     assert (root / "objects" / second[:2] / second).is_file()
-    with sqlite3.connect(root / "sparklvc.db") as connection:
+    with sqlite3.connect(root / "yoyo.db") as connection:
         assert connection.execute("SELECT COUNT(*) FROM versions").fetchone()[0] == 2
 
 
