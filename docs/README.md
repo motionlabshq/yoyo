@@ -1,7 +1,11 @@
 ﻿# Documentation (WIP)
 
 <p align="center">
-  <img src="../assets/yoyo-logo.png" alt="Yoyo brand logo" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="../assets/yoyo-banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="../assets/yoyo-banner-light.png" />
+    <img src="../assets/yoyo-banner-light.png" alt="Yoyo brand banner" width="100%" />
+  </picture>
 </p>
 
 This folder contains starter documentation for Yoyo. It is intentionally rough and will be expanded.

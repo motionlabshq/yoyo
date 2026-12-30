@@ -22,12 +22,24 @@ def ico_sizes(path: Path) -> list[tuple[int, int]]:
     return sizes
 
 
-def test_original_logo_and_derived_square_mark_exist() -> None:
+def test_original_logo_and_derived_assets_exist() -> None:
     assets = repo_root() / "assets"
     with Image.open(assets / "yoyo-logo.png") as logo:
         assert logo.size == (1600, 1000)
     with Image.open(assets / "yoyo-mark.png") as mark:
         assert mark.size == (512, 512)
+    for name in ("yoyo-banner-light.png", "yoyo-banner-dark.png"):
+        with Image.open(assets / name) as banner:
+            assert banner.size == (720, 360)
+
+
+def test_readme_and_docs_use_theme_aware_banner() -> None:
+    for relative in ("README.md", "docs/README.md"):
+        text = (repo_root() / relative).read_text(encoding="utf-8")
+        assert '<source media="(prefers-color-scheme: dark)"' in text
+        assert '<source media="(prefers-color-scheme: light)"' in text
+        assert "yoyo-banner-light.png" in text
+        assert "yoyo-banner-dark.png" in text
 
 
 def test_platform_icons_use_yoyo_mark() -> None:

@@ -1,5 +1,9 @@
 ﻿<p align="center">
-  <img src="assets/yoyo-logo.png" alt="Yoyo - local version history for design files" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/yoyo-banner-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/yoyo-banner-light.png" />
+    <img src="assets/yoyo-banner-light.png" alt="Yoyo - local version history for design files" width="100%" />
+  </picture>
 </p>
 
 # Yoyo (Open Source)
