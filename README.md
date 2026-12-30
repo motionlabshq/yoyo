@@ -14,6 +14,8 @@ It watches a folder you choose, captures immutable file versions when saves sett
 
 > Status: early open-source release. The code is usable, but APIs and UI details may change.
 
+[Download Yoyo for Windows](https://github.com/motionlabshq/yoyo/releases/latest) · [Apache-2.0 License](LICENSE) · [Contributing](CONTRIBUTING.md)
+
 ## What it does
 
 - **Automatic local capture**: detects stable saves and stores immutable version objects.
