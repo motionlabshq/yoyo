@@ -36,8 +36,7 @@
   --key-bg: #151515;
   --key-text: #ffffff;
   --key-border: #151515;
-  --brand-mark-bg: #151515;
-  --brand-mark-text: #ffffff;
+  --brand-mark-bg: #f4f4f4;
 
   /* Reserved accent */
   --accent: #b9f34a;
@@ -114,8 +113,7 @@
   --key-bg: #2d2d2a;
   --key-text: #f2f2ed;
   --key-border: #4a4a45;
-  --brand-mark-bg: #262626;
-  --brand-mark-text: #f2f2ed;
+  --brand-mark-bg: #f4f4f4;
 
   /* Reserved accent */
   --accent: #b9f34a;
@@ -224,18 +222,17 @@ code {
 }
 
 .brand-mark {
-  align-items: center;
   background: var(--brand-mark-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  color: var(--brand-mark-text);
-  display: inline-flex;
-  font-size: 11px;
-  font-weight: var(--fw-wordmark);
+  display: block;
   height: 22px;
-  justify-content: center;
-  letter-spacing: 0;
+  object-fit: cover;
   width: 22px;
+}
+
+:root[data-theme="dark"] .brand-mark {
+  filter: invert(1);
 }
 
 .brand h1 {

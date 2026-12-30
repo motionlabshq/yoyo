@@ -1,4 +1,8 @@
-﻿# Yoyo (Open Source)
+﻿<p align="center">
+  <img src="assets/yoyo-logo.png" alt="Yoyo - local version history for design files" width="100%" />
+</p>
+
+# Yoyo (Open Source)
 
 Yoyo is a local-first version history and visual comparison tool for design files.
 
@@ -66,6 +70,7 @@ The app starts a local server (default: `http://127.0.0.1:8765`) and opens the U
 ## Project layout
 
 ```text
+assets/     Yoyo brand logo and derived square mark
 yoyo/
   agent/      File watching, save detection, capture/rescan
   store/      SQLite metadata DB, object store, restore logic

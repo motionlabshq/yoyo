@@ -1,5 +1,9 @@
 ﻿# Documentation (WIP)
 
+<p align="center">
+  <img src="../assets/yoyo-logo.png" alt="Yoyo brand logo" width="100%" />
+</p>
+
 This folder contains starter documentation for Yoyo. It is intentionally rough and will be expanded.
 
 ## Contents
